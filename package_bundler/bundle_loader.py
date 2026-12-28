@@ -14,7 +14,7 @@ class BundleLoader:
     def write_ignored_packages(bundle_name):
         bundle = BundleLoader.settings.get('bundles')[bundle_name]
 
-        if bundle['ignored_packages']:
+        if bundle.get('ignored_packages') is not None:
             settings = sublime.load_settings(st_settings_filename())
             settings.set('ignored_packages', bundle['ignored_packages'])
             sublime.save_settings(st_settings_filename())
